@@ -43,6 +43,12 @@ import tempfile
 import threading
 import time
 
+# English 3-letter month abbreviations, matching the dashboard's
+# en-GB fmtDay output ("1 Dec", "5 Nov"). Derived from each data point's
+# own date so expectations stay correct when the month changes.
+MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(HERE)
 REPO = os.path.dirname(DOCS)
@@ -186,15 +192,17 @@ def run_checks(page, exp, errors):
     # Spot-check dot tooltips against history.json (SVG <title> has no
     # innerText, so read textContent via JS).
     last_nav = hist["nav_prices"]["NVDAc"][-1]
-    nav_day = last_nav["t"][8:10].lstrip("0")  # "5 Nov", not "05 Nov"
-    expected_tip = f"NVDAc · {nav_day} Nov · ${float(last_nav['price']):.2f}"
+    nav_day = last_nav["t"][8:10].lstrip("0")  # "1 Dec", not "01 Dec"
+    nav_month = MONTH_ABBR[int(last_nav["t"][5:7]) - 1]
+    expected_tip = f"NVDAc · {nav_day} {nav_month} · ${float(last_nav['price']):.2f}"
     titles = page.evaluate(
         "() => [...document.querySelectorAll('#nav-chart title')].map(t => t.textContent)")
     check(f"NVDAc latest NAV tooltip '{expected_tip}' present", expected_tip in titles, failures)
     last_score = hist["scores"]["NVDAc"][-1]
     score_day = last_score["t"][8:10].lstrip("0")
+    score_month = MONTH_ABBR[int(last_score["t"][5:7]) - 1]
     score_time = last_score["t"][11:16]
-    expected_stip = f"NVDAc · {score_day} Nov, {score_time} UTC · score {last_score['total']}"
+    expected_stip = f"NVDAc · {score_day} {score_month}, {score_time} UTC · score {last_score['total']}"
     stip_titles = page.evaluate(
         "() => [...document.querySelectorAll('#score-chart title')].map(t => t.textContent)")
     check(f"NVDAc latest score tooltip '{expected_stip}' present", expected_stip in stip_titles, failures)
