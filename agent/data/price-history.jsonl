@@ -251,3 +251,16 @@
 {"date": "2026-12-02", "nav_price": "476.237", "nav_updated_at": "2026-12-01T18:12:41+00:00", "source": "api", "symbol": "MSFTc"}
 {"date": "2026-12-02", "nav_price": "352.6063522", "nav_updated_at": "2026-12-01T22:52:37+00:00", "source": "api", "symbol": "AAPLc"}
 {"date": "2026-12-02", "nav_price": "262.14", "nav_updated_at": "2026-12-01T23:31:47+00:00", "source": "api", "symbol": "AMZNc"}
+{"date": "2026-12-03", "nav_price": "112.17508439", "nav_updated_at": "2026-12-03T01:07:59+00:00", "source": "api", "symbol": "ANTc"}
+{"date": "2026-12-03", "nav_price": "50.03656585", "nav_updated_at": "2026-12-03T01:05:37+00:00", "source": "api", "symbol": "CRCLc"}
+{"date": "2026-12-03", "nav_price": "422.25", "nav_updated_at": "2026-12-02T23:53:42+00:00", "source": "api", "symbol": "TSLAc"}
+{"date": "2026-12-03", "nav_price": "290.12336969", "nav_updated_at": "2026-12-02T23:58:10+00:00", "source": "api", "symbol": "GOOGLc"}
+{"date": "2026-12-03", "nav_price": "714.97231008", "nav_updated_at": "2026-12-03T01:24:29+00:00", "source": "api", "symbol": "SNDKc"}
+{"date": "2026-12-03", "nav_price": "83.26537612", "nav_updated_at": "2026-12-03T01:03:22+00:00", "source": "api", "symbol": "MSTRc"}
+{"date": "2026-12-03", "nav_price": "60.34416076", "nav_updated_at": "2026-12-03T01:22:09+00:00", "source": "api", "symbol": "INTCc"}
+{"date": "2026-12-03", "nav_price": "150.65099756", "nav_updated_at": "2026-12-03T00:23:14+00:00", "source": "api", "symbol": "NVDAc"}
+{"date": "2026-12-03", "nav_price": "138.925", "nav_updated_at": "2026-12-03T00:23:51+00:00", "source": "api", "symbol": "SPCXc"}
+{"date": "2026-12-03", "nav_price": "644.25053743", "nav_updated_at": "2026-12-03T01:21:26+00:00", "source": "api", "symbol": "METAc"}
+{"date": "2026-12-03", "nav_price": "472.901", "nav_updated_at": "2026-12-02T23:28:24+00:00", "source": "api", "symbol": "MSFTc"}
+{"date": "2026-12-03", "nav_price": "352.2630555", "nav_updated_at": "2026-12-02T19:09:05+00:00", "source": "api", "symbol": "AAPLc"}
+{"date": "2026-12-03", "nav_price": "261.0742", "nav_updated_at": "2026-12-02T23:24:05+00:00", "source": "api", "symbol": "AMZNc"}
