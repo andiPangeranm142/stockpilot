@@ -113,11 +113,15 @@ def expected_values():
     m_hist = re.search(r"const MAX_HISTORY = (\d+);", app_js)
     max_history = int(m_hist.group(1)) if m_hist else 50
     history = json.load(open(os.path.join(DOCS, "data", "history.json")))
+    perf = json.load(open(os.path.join(DOCS, "data", "performance.json")))
+    notes = json.load(open(os.path.join(DOCS, "data", "rebalance-notes.json")))
     return {
         "prices": prices,
         "weights": weights,
         "holdings": holdings,
         "history": history,
+        "perf": perf,
+        "notes": notes,
         "count": count,
         "universe": decision["data"]["universe_size"],
         "n_scored": len(decision["data"]["snapshot"]),
@@ -206,6 +210,59 @@ def run_checks(page, exp, errors):
     stip_titles = page.evaluate(
         "() => [...document.querySelectorAll('#score-chart title')].map(t => t.textContent)")
     check(f"NVDAc latest score tooltip '{expected_stip}' present", expected_stip in stip_titles, failures)
+
+    # Performance vs benchmark card (data/performance.json).
+    perf = exp["perf"]
+    n_days = len(perf["dates"])
+    check("performance body visible", page.locator("#performance-body").is_visible(), failures)
+    check("performance empty message hidden", page.locator("#performance-empty").is_hidden(), failures)
+    check("perf chart has 3 polylines", page.locator("#perf-chart polyline").count() == 3, failures)
+    check(f"perf chart has {n_days * 3} dots",
+          page.locator("#perf-chart circle").count() == n_days * 3, failures)
+    check("perf legend has 3 items", page.locator("#perf-legend li").count() == 3, failures)
+    summ = perf["summary"]
+    if page.locator("#perf-port-value").count() == 1:
+        check(f"perf portfolio value {summ['portfolio_final_index']:.2f}",
+              page.locator("#perf-port-value").inner_text().strip() == f"{summ['portfolio_final_index']:.2f}", failures)
+        check(f"perf equal-weight value {summ['equal_weight_final_index']:.2f}",
+              page.locator("#perf-ew-value").inner_text().strip() == f"{summ['equal_weight_final_index']:.2f}", failures)
+        check(f"perf SPCXc value {summ['spcx_final_index']:.2f}",
+              page.locator("#perf-spcx-value").inner_text().strip() == f"{summ['spcx_final_index']:.2f}", failures)
+        port_ret = page.locator("#perf-port-return").inner_text()
+        check(f"perf portfolio return {summ['portfolio_total_return_pct']:+.2f}%",
+              f"{summ['portfolio_total_return_pct']:+.2f}% total" in port_ret, failures)
+        check(f"perf portfolio max drawdown {summ['portfolio_max_drawdown_pct']:+.2f}%",
+              f"max drawdown {summ['portfolio_max_drawdown_pct']:+.2f}%" in port_ret, failures)
+        perf_range = page.locator("#perf-range").inner_text()
+        check(f"perf range shows {n_days} days and {perf['rebalance_count']} rebalances",
+              f"{n_days} days" in perf_range and f"{perf['rebalance_count']} rebalances" in perf_range, failures)
+    else:
+        check("perf summary elements exist", False, failures)
+    last_day = perf["dates"][-1]
+    perf_day = last_day[8:10].lstrip("0")
+    perf_month = MONTH_ABBR[int(last_day[5:7]) - 1]
+    expected_ptip = f"StockPilot · {perf_day} {perf_month} · {perf['portfolio'][-1]:.2f}"
+    ptip_titles = page.evaluate(
+        "() => [...document.querySelectorAll('#perf-chart title')].map(t => t.textContent)")
+    check(f"perf latest tooltip '{expected_ptip}' present", expected_ptip in ptip_titles, failures)
+
+    # Rationale line + tx link on every timeline item (newest first).
+    if exp["count"] is not None:
+        n_hist = min(exp["count"], exp["max_history"])
+        check(f"{n_hist} rationale lines",
+              page.locator("#history-list .hist-rationale").count() == n_hist, failures)
+        newest = page.locator("#history-list li").first.inner_text()
+        check("newest rationale shows drift 1,262 bps", "Drift 1,262 bps" in newest, failures)
+        check("newest rationale shows AAPLc and AMZNc in",
+              "AAPLc and AMZNc in" in newest, failures)
+        check("newest rationale links tx 0x277931da", "0x277931da" in newest, failures)
+
+    # Demo video link in the hero points at the submitted X post.
+    demo_href = page.locator(".hero-demo a").get_attribute("href")
+    check("demo link is the submitted X post",
+          demo_href == "https://x.com/aeronnnnnnn_/status/2121419878704017838", failures)
+    check("demo link text is Watch demo (2:30)",
+          page.locator(".hero-demo a").inner_text().strip() == "Watch demo (2:30)", failures)
     overflow = page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
     check("no horizontal overflow", not overflow, failures)
     if errors:
@@ -278,6 +335,9 @@ def main():
             check("mobile: charts body visible", mobile.locator("#charts-body").is_visible(), mfail)
             check(f"mobile: nav chart {len(exp['holdings'])} polylines", mobile.locator("#nav-chart polyline").count() == len(exp["holdings"]), mfail)
             check(f"mobile: score chart {len(exp['holdings'])} polylines", mobile.locator("#score-chart polyline").count() == len(exp["holdings"]), mfail)
+            check("mobile: perf chart 3 polylines", mobile.locator("#perf-chart polyline").count() == 3, mfail)
+            check("mobile: perf body visible", mobile.locator("#performance-body").is_visible(), mfail)
+            check("mobile: demo link present", mobile.locator(".hero-demo a").count() == 1, mfail)
             moverflow = mobile.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             check("mobile: no horizontal overflow", not moverflow, mfail)
             if merrors:

@@ -1,0 +1,192 @@
+{
+  "generated_from": "agent run decision files (drift, top score, trigger reasons) and on-chain weight sets decoded from recordRebalance calldata (holdings in/out).",
+  "notes": [
+    {
+      "id": 0,
+      "date": "2026-11-14",
+      "tx_hash": "0x5d682a98df168b8d348084c836195ec01f589ffb4a8ac79917627174d321b63a",
+      "drift_bps": 1417,
+      "universe_changed": true,
+      "first_run": true,
+      "top_scorer": "NVDAc",
+      "top_score": 70.54,
+      "holdings_in": [
+        "AAPLc",
+        "AMZNc",
+        "GOOGLc",
+        "METAc",
+        "MSTRc",
+        "NVDAc",
+        "SPCXc",
+        "TSLAc"
+      ],
+      "holdings_out": []
+    },
+    {
+      "id": 1,
+      "date": "2026-11-19",
+      "tx_hash": "0x0f96e5bde40ef83ee81db6e113eaa01037b648d53c4f16122c05805a6971ae82",
+      "drift_bps": 1283,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "SPCXc",
+      "top_score": 77.1,
+      "holdings_in": [
+        "MSFTc"
+      ],
+      "holdings_out": [
+        "MSTRc"
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-11-20",
+      "tx_hash": "0x21fe67b4874bb6a81ae1c00592f8fe3f058c624514da3dd4eebc7ecb603806a7",
+      "drift_bps": 1362,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "SPCXc",
+      "top_score": 65.79,
+      "holdings_in": [
+        "ANTc",
+        "MSTRc"
+      ],
+      "holdings_out": [
+        "METAc",
+        "MSFTc"
+      ]
+    },
+    {
+      "id": 3,
+      "date": "2026-11-21",
+      "tx_hash": "0x9b3ff83f0a583a81d743a468ca337746c0f1d163a4a2fdb651285dd7a9fe2b0f",
+      "drift_bps": 1111,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 60.91,
+      "holdings_in": [
+        "SNDKc"
+      ],
+      "holdings_out": [
+        "TSLAc"
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2026-11-24",
+      "tx_hash": "0x9864290fc38cbe1bef0953ee6f808c554f70665f2134bc9959898eb278170add",
+      "drift_bps": 1207,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "NVDAc",
+      "top_score": 79.77,
+      "holdings_in": [
+        "INTCc",
+        "TSLAc"
+      ],
+      "holdings_out": [
+        "MSTRc",
+        "SNDKc"
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-11-25",
+      "tx_hash": "0x5aa27f9590a3facd794c65a7322cd29c9105c0908c96754af94e3c49476502ea",
+      "drift_bps": 1131,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "NVDAc",
+      "top_score": 59.7,
+      "holdings_in": [
+        "MSTRc"
+      ],
+      "holdings_out": [
+        "INTCc"
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-11-26",
+      "tx_hash": "0x43b3f197d2dc04c7ea5ba049e3793a0ee6428164a267f13f4d6a3ecfc4b96b47",
+      "drift_bps": 1205,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "NVDAc",
+      "top_score": 59.05,
+      "holdings_in": [
+        "METAc"
+      ],
+      "holdings_out": [
+        "ANTc"
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2026-11-28",
+      "tx_hash": "0x0ec00c8b2ef0c1e02ab8c8379a2b5d08bd4ffacfc3ce0320406c9c1232f0a679",
+      "drift_bps": 1280,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "TSLAc",
+      "top_score": 61.01,
+      "holdings_in": [
+        "ANTc"
+      ],
+      "holdings_out": [
+        "MSTRc"
+      ]
+    },
+    {
+      "id": 8,
+      "date": "2026-12-02",
+      "tx_hash": "0x1b5eb73f75ac4bb52d81972d67257404f7c9259a1599eddec134f6cac7f7b789",
+      "drift_bps": 1266,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 79.29,
+      "holdings_in": [
+        "INTCc"
+      ],
+      "holdings_out": [
+        "AAPLc"
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-12-04",
+      "tx_hash": "0xb3a3f60dc23ac8fc6cd569015ca698665c07f8aeead019ca8a0d21d5b1b0b0f8",
+      "drift_bps": 1078,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 79.29,
+      "holdings_in": [
+        "SNDKc"
+      ],
+      "holdings_out": [
+        "AMZNc"
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2026-12-05",
+      "tx_hash": "0x277931dafbb96c4506d25c7148c8d1a6635764a47f5612e81c8c23b2ae574dbd",
+      "drift_bps": 1262,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 79.27,
+      "holdings_in": [
+        "AAPLc",
+        "AMZNc"
+      ],
+      "holdings_out": [
+        "INTCc",
+        "SNDKc"
+      ]
+    }
+  ]
+}

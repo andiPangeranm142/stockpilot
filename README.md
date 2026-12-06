@@ -34,10 +34,10 @@ flowchart LR
 **Data integrity rules the agent follows:**
 
 - Only real data is used: the Tokenized Stocks API (read-only, no key) with
-  an on-chain Chainlink fallback. The API lists 358 tokens, but only the
-  ~12 with a fresh Chainlink NAV enter the universe; the rest are excluded
-  with a recorded reason. **No price is ever invented** — if both sources
-  fail, the agent stops with an error.
+  an on-chain Chainlink fallback. The API lists 478 tokens (6 Dec 2026
+  run), but only the 13 with a fresh Chainlink NAV enter the universe;
+  the rest are excluded with a recorded reason. **No price is ever
+  invented**: if both sources fail, the agent stops with an error.
 - NAV staleness is enforced: tokens whose NAV is older than 7 days are
   excluded (feeds run 24/5 and hold Friday's close over the weekend).
 - Momentum comes from the agent's own local price history (one snapshot per
@@ -74,6 +74,35 @@ difference vs the on-chain target); universe changed (target holdings
 differ from on-chain); **> 7 days** since the last on-chain rebalance.
 Full detail, formulas, and edge cases: [agent/README.md](agent/README.md).
 
+## Performance vs benchmark
+
+Simulated paper portfolio, indexed to 100 on 14 Nov 2026 (the first
+on-chain rebalance), 23 days through 6 Dec 2026, 11 rebalances. Computed
+by [`scripts/compute_performance.py`](scripts/compute_performance.py)
+from the on-chain weight sets and the first Chainlink NAV recorded each
+day; the series lives in [`docs/data/performance.json`](docs/data/performance.json)
+and is charted on the dashboard.
+
+| Series | Final index | Total return | Max drawdown |
+| --- | --- | --- | --- |
+| StockPilot portfolio | 94.25 | -5.75% | -11.49% |
+| Equal-weight (token universe) | 91.27 | -8.73% | -12.90% |
+| SPCXc buy-and-hold | 95.51 | -4.49% | -13.25% |
+
+Honest read: the market fell over the window, so all three series are
+down. StockPilot beat the equal-weight basket by 2.98 points and had the
+smallest drawdown, but trailed SPCXc buy-and-hold by 1.26 points.
+Method: units are held between rebalances and re-set to the new on-chain
+target weights on each rebalance date; equal-weight holds 1/N of every
+token with a NAV that day, rebalanced daily; SPCXc is buy-and-hold. No
+fees, no slippage, no real assets are bought or sold. Not investment
+advice.
+
+Each rebalance on the dashboard also carries a one-line rationale
+(drift that triggered it, top scorer, holdings in and out, tx link),
+from [`docs/data/rebalance-notes.json`](docs/data/rebalance-notes.json),
+built from the agent's decision files and the decoded on-chain records.
+
 ## Repo layout
 
 | Path | What it is |
@@ -81,6 +110,7 @@ Full detail, formulas, and edge cases: [agent/README.md](agent/README.md).
 | `agent/` | Python agent: API client, research model, portfolio builder, on-chain submitter, CLI, pytest suite (41 tests). Each run publishes `docs/data/latest-decision.json` and `docs/data/history.json` for the dashboard |
 | `contracts/` | Foundry project: `StockPilotLedger.sol`, 11 tests, deploy script |
 | `docs/` | Static dashboard (GitHub Pages): reads the ledger live via Base Sepolia RPC; `tests/verify_dashboard.py` verifies the site with Playwright |
+| `scripts/` | `compute_performance.py`: rebuilds `docs/data/performance.json` (portfolio vs equal-weight vs SPCXc) from the on-chain weight sets and `docs/data/history.json` |
 | `LICENSE` | Apache-2.0 |
 
 ## Quickstart
@@ -175,7 +205,7 @@ not-deployed and deployed states.
 
 - Live dashboard: <https://andipangeranm142.github.io/stockpilot/>
 - Demo video (2:30): [post on X](https://x.com/aeronnnnnnn_/status/2121419878704017838) · [video file in this repo](docs/demo.mp4)
-- Quest: <https://base.org/stocksmaxxing> (submit by 5 Dec 2026, 23:59 UTC)
+- Quest: <https://base.org/stocksmaxxing> (submit by 12 Dec 2026, 11:59 PM UTC)
 - Tokenized Stocks API docs: <https://docs.base.org/sdks/tokenized-stocks/overview>
 - Base Sepolia explorer: <https://sepolia.basescan.org>
 

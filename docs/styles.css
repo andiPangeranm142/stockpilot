@@ -95,6 +95,21 @@ body {
 
 .tagline { margin: 0 0 8px; font-size: 1.2rem; font-weight: 600; color: #d7e1ff; }
 .hero-sub { margin: 0; max-width: 640px; color: var(--muted); font-size: 0.98rem; }
+.hero-demo { margin: 18px 0 0; }
+.hero-demo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+.hero-demo a:hover { text-decoration: none; background: var(--accent-bright); }
+.hero-demo a::before { content: "▶"; font-size: 0.7rem; }
 
 /* ---------- Layout ---------- */
 
@@ -289,6 +304,24 @@ tbody tr:last-child td { border-bottom: none; }
 .chart-grid { stroke: rgba(148, 178, 255, 0.12); stroke-width: 1; }
 .chart-note { margin-top: 6px; }
 
+/* ---------- Performance vs benchmark ---------- */
+
+.perf-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 4px 0 18px;
+}
+.perf-stat {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.perf-stat .stat-value { font-size: 1.6rem; }
+.perf-up { color: var(--good); font-weight: 700; }
+.perf-down { color: #ff8a8a; font-weight: 700; }
+
 /* ---------- History timeline ---------- */
 
 .timeline { list-style: none; margin: 0; padding: 4px 0 0 10px; }
@@ -314,6 +347,8 @@ tbody tr:last-child td { border-bottom: none; }
 .timeline .hist-id { font-weight: 800; font-size: 1.02rem; }
 .timeline .hist-time { color: var(--muted); font-size: 0.88rem; }
 .timeline .hist-weights { margin: 6px 0 10px; font-size: 0.93rem; }
+.timeline .hist-rationale { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+.timeline .hist-rationale a { color: var(--accent-bright); }
 .timeline .hash { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
 .timeline .hash-label { white-space: nowrap; }
 .timeline .hash-value { word-break: break-all; }
@@ -331,6 +366,7 @@ tbody tr:last-child td { border-bottom: none; }
 
 @media (max-width: 720px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
+  .perf-stats { grid-template-columns: 1fr; gap: 10px; }
   .site-header h1 { font-size: 2.3rem; }
   .logo-mark { width: 42px; height: 42px; }
   .tagline { font-size: 1.05rem; }

@@ -334,7 +334,8 @@ function renderPortfolio(record, decision) {
     `From the on-chain record · ${fmtUtc(record.timestamp)} · recorded by ${record.agent}`;
 }
 
-function renderHistory(records) {
+function renderHistory(records, notes) {
+  const notesById = notes || {};
   const list = $("history-list");
   list.replaceChildren();
   if (records.length === 0) {
@@ -399,6 +400,44 @@ function renderHistory(records) {
     });
 
     item.append(head, weightsEl, barEl, hashesEl);
+
+    // One rationale line per rebalance, from docs/data/rebalance-notes.json
+    // (drift, top score, and trigger from the agent's decision file for
+    // that run; holdings in/out from the on-chain weight sets). Nothing
+    // here is invented: a run with no note shows no line.
+    const note = notesById[Number(record.id)];
+    if (note) {
+      const rationaleEl = document.createElement("p");
+      rationaleEl.className = "hist-rationale";
+      const parts = [];
+      if (note.first_run) {
+        parts.push("First run, no prior on-chain target.");
+      }
+      parts.push(`Drift ${Number(note.drift_bps).toLocaleString("en-US")} bps over the 500 bps threshold.`);
+      if (note.universe_changed && !note.first_run) parts.push("Universe changed.");
+      parts.push(`Top score: ${note.top_scorer} ${note.top_score}.`);
+      const ins = note.holdings_in || [];
+      const outs = note.holdings_out || [];
+      if (!note.first_run) {
+        if (ins.length > 0 && outs.length > 0) {
+          parts.push(`${ins.join(" and ")} in, ${outs.join(" and ")} out.`);
+        } else if (ins.length > 0) {
+          parts.push(`${ins.join(" and ")} in.`);
+        } else if (outs.length > 0) {
+          parts.push(`${outs.join(" and ")} out.`);
+        } else {
+          parts.push("Holdings unchanged, weights shifted.");
+        }
+      }
+      rationaleEl.textContent = `${parts.join(" ")} `;
+      const txLink = document.createElement("a");
+      txLink.href = `${CONFIG.EXPLORER}/tx/${note.tx_hash}`;
+      txLink.textContent = `Tx ${shortHash(note.tx_hash)}`;
+      txLink.className = "mono";
+      rationaleEl.appendChild(txLink);
+      item.appendChild(rationaleEl);
+    }
+
     list.appendChild(item);
   }
 }
@@ -624,6 +663,89 @@ function renderCharts(history, record, decision) {
   }
 }
 
+async function loadPerformance() {
+  try {
+    const res = await fetch("data/performance.json", { cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null; // Performance file missing, card keeps its empty message.
+  }
+}
+
+async function loadNotes() {
+  try {
+    const res = await fetch("data/rebalance-notes.json", { cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null; // Notes missing, timeline renders without rationale lines.
+  }
+}
+
+function fmtSignedPct(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return "not available";
+  return `${n > 0 ? "+" : ""}${n.toFixed(2)}%`;
+}
+
+// Performance vs benchmark: three index series from
+// data/performance.json (see scripts/compute_performance.py for the
+// method). Renders only when the file has >= 2 days of data.
+function renderPerformance(perf) {
+  if (!perf || !Array.isArray(perf.dates) || perf.dates.length < 2) return;
+  const s = perf.summary || {};
+  $("performance-empty").classList.add("hidden");
+  $("performance-body").classList.remove("hidden");
+
+  const setStat = (valueId, returnId, finalIndex, totalReturn, maxDd) => {
+    $(valueId).textContent = Number.isFinite(Number(finalIndex))
+      ? Number(finalIndex).toFixed(2) : "not available";
+    const retEl = $(returnId);
+    retEl.textContent = `${fmtSignedPct(totalReturn)} total · max drawdown ${fmtSignedPct(maxDd)}`;
+    retEl.classList.add(Number(totalReturn) >= 0 ? "perf-up" : "perf-down");
+  };
+  setStat("perf-port-value", "perf-port-return",
+    s.portfolio_final_index, s.portfolio_total_return_pct, s.portfolio_max_drawdown_pct);
+  setStat("perf-ew-value", "perf-ew-return",
+    s.equal_weight_final_index, s.equal_weight_total_return_pct, s.equal_weight_max_drawdown_pct);
+  setStat("perf-spcx-value", "perf-spcx-return",
+    s.spcx_final_index, s.spcx_total_return_pct, s.spcx_max_drawdown_pct);
+
+  const mkSeries = (label, color, values) => ({
+    label,
+    color,
+    points: perf.dates.map((d, i) => ({
+      t: Date.parse(`${d}T00:00:00Z`),
+      y: Number(values[i]),
+      tip: `${label} · ${fmtDay(`${d}T00:00:00Z`)} · ${Number(values[i]).toFixed(2)}`,
+    })).filter((p) => Number.isFinite(p.t) && Number.isFinite(p.y)),
+  });
+  const series = [
+    mkSeries("StockPilot", "#3b82ff", perf.portfolio),
+    mkSeries("Equal-weight", "#8B9BB4", perf.equal_weight),
+    mkSeries("SPCXc", "#00D1A9", perf.spcx),
+  ].filter((srs) => srs.points.length > 0);
+  if (series.length === 0) return;
+
+  const ys = series.flatMap((srs) => srs.points.map((p) => p.y));
+  const lo = Math.min(...ys);
+  const hi = Math.max(...ys);
+  const yMin = Math.floor((lo - 2) / 5) * 5;
+  const yMax = Math.ceil((hi + 2) / 5) * 5;
+  const yTicks = [];
+  for (let v = yMin; v <= yMax + 1e-9; v += 5) yTicks.push(v);
+  buildLineChart($("perf-chart"), series, {
+    yMin,
+    yMax,
+    yTicks,
+    yFormat: (v) => String(v),
+  });
+  renderChartLegend("perf-legend", series);
+  $("perf-range").textContent =
+    `${perf.dates.length} days · ${fmtDay(`${perf.start_date}T00:00:00Z`)}–${fmtDay(`${perf.end_date}T00:00:00Z`)} · ${perf.rebalance_count} rebalances`;
+}
+
 async function main() {
   $("rpc-url").textContent = CONFIG.RPC_URL;
   $("footer-repo").href = CONFIG.REPO_URL;
@@ -661,11 +783,21 @@ async function main() {
   // independent of the chain, so it loads even before deploy).
   const historyData = await loadHistory();
 
+  // Performance series + per-rebalance rationale notes (static data
+  // files built from the on-chain records and the decision files).
+  const perfData = await loadPerformance();
+  const notesData = await loadNotes();
+  const notesById = {};
+  if (notesData && Array.isArray(notesData.notes)) {
+    for (const n of notesData.notes) notesById[n.id] = n;
+  }
+
   if (!deployed || !provider) {
     // No contract to read: show the empty states, not errors.
     renderPortfolio(null, decision);
-    renderHistory([]);
+    renderHistory([], notesById);
     renderCharts(historyData, null, decision);
+    renderPerformance(perfData);
     if (!deployed) $("rebalance-count").textContent = "not available";
     return;
   }
@@ -680,15 +812,17 @@ async function main() {
     $("rebalance-count").textContent = "not available";
     console.error("rebalanceCount failed:", err);
     renderPortfolio(null, decision);
-    renderHistory([]);
+    renderHistory([], notesById);
     renderCharts(historyData, null, decision);
+    renderPerformance(perfData);
     return;
   }
 
   if (count === 0) {
     renderPortfolio(null, decision);
-    renderHistory([]);
+    renderHistory([], notesById);
     renderCharts(historyData, null, decision);
+    renderPerformance(perfData);
     return;
   }
 
@@ -703,6 +837,7 @@ async function main() {
     renderPortfolio(null, decision);
   }
   renderCharts(historyData, latest, decision);
+  renderPerformance(perfData);
 
   // Full history, newest first. Reads are sequential to stay gentle on the
   // public RPC; capped at MAX_HISTORY most recent records.
@@ -715,7 +850,7 @@ async function main() {
       console.error(`getRebalance(${i}) failed:`, err);
     }
   }
-  renderHistory(records);
+  renderHistory(records, notesById);
 }
 
 main().catch((err) => {

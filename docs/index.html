@@ -26,6 +26,7 @@
       </h1>
       <p class="tagline">Research-to-portfolio agent for Coinbase tokenized stocks on Base</p>
       <p class="hero-sub">An autonomous agent that reads the Tokenized Stocks API and Chainlink NAV, scores every token, and records each rebalance on-chain.</p>
+      <p class="hero-demo"><a href="https://x.com/aeronnnnnnn_/status/2121419878704017838" target="_blank" rel="noopener">Watch demo (2:30)</a></p>
     </div>
   </header>
 
@@ -141,6 +142,36 @@
           <ul id="score-legend" class="chart-legend"></ul>
         </div>
         <p class="muted small chart-note">Dots mark recorded data points; lines connect recorded points only. NAV values are the Chainlink reference values the agent first recorded each day (one point per day; the portfolio table above shows the latest NAV, which can differ if the feed updates later the same day). Feeds hold Friday's close over the weekend, so the line can stay flat for several days. Scores are the agent's published per-run totals.</p>
+      </div>
+    </section>
+
+    <section class="card" id="performance-card">
+      <h2>Performance vs benchmark</h2>
+      <p id="performance-empty" class="muted">Performance data not available yet, it is computed from the on-chain rebalance records and the agent's NAV history.</p>
+      <div id="performance-body" class="hidden">
+        <div class="perf-stats">
+          <div class="perf-stat">
+            <div class="stat-label">StockPilot portfolio</div>
+            <div class="stat-value" id="perf-port-value">…</div>
+            <div class="stat-note" id="perf-port-return">…</div>
+          </div>
+          <div class="perf-stat">
+            <div class="stat-label">Equal-weight</div>
+            <div class="stat-value" id="perf-ew-value">…</div>
+            <div class="stat-note" id="perf-ew-return">…</div>
+          </div>
+          <div class="perf-stat">
+            <div class="stat-label">SPCXc buy-and-hold</div>
+            <div class="stat-value" id="perf-spcx-value">…</div>
+            <div class="stat-note" id="perf-spcx-return">…</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="perf-chart" viewBox="0 0 640 280" role="img" aria-label="Portfolio performance vs benchmark line chart"></svg>
+        </div>
+        <ul id="perf-legend" class="chart-legend"></ul>
+        <p id="perf-range" class="muted small"></p>
+        <p class="muted small chart-note">Simulated paper portfolio, indexed to 100 on 14 Nov 2026 (the first on-chain rebalance). Weights come from the on-chain ledger; prices are the first Chainlink NAV recorded each day. Units are held between rebalances and re-set to the new target weights on each rebalance date. Equal-weight holds 1/N of every token with a NAV that day, rebalanced daily. SPCXc is buy-and-hold. No fees, no slippage, no real assets are bought or sold. Not investment advice.</p>
       </div>
     </section>
 
