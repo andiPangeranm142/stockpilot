@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-06T08:09:34Z",
+  "generated_at": "2026-12-07T01:24:55Z",
   "start_date": "2026-11-14",
-  "end_date": "2026-12-06",
+  "end_date": "2026-12-07",
   "rebalance_count": 11,
   "methodology": "Simulated paper portfolio, indexed to 100 on 14 Nov 2026 (the date of the first on-chain rebalance). The portfolio buys each rebalance's on-chain target weights at that day's NAV and holds the units between rebalances, so weights drift with the market exactly like a real portfolio with no trades; on each rebalance date it is re-set to the new target weights at that day's NAV. Equal-weight benchmark: every day, 1/N across all tokens that have a NAV on both days (12 tokens before 20 Nov 2026, 13 after ANTc first published a NAV on 20 Nov 2026), rebalanced daily. SPCXc buy-and-hold: SPCXc NAV indexed to 100 on 14 Nov 2026. NAV values are the first Chainlink NAV recorded each day in the agent history file (docs/data/history.json); feeds hold Friday's close over the weekend, so some days are flat. No fees, no slippage, no real assets are bought or sold. Not investment advice.",
   "sources": {
@@ -44,7 +44,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-07"
   ],
   "portfolio": [
     100.0,
@@ -69,7 +70,8 @@
     97.3624,
     99.1641,
     94.2496,
-    94.2496
+    94.2496,
+    94.7753
   ],
   "equal_weight": [
     100.0,
@@ -94,7 +96,8 @@
     95.882,
     96.4553,
     91.2706,
-    91.2706
+    91.2706,
+    92.1026
   ],
   "spcx": [
     100.0,
@@ -119,15 +122,16 @@
     101.7467,
     102.1892,
     95.5105,
-    95.5105
+    95.5105,
+    96.2908
   ],
   "summary": {
-    "portfolio_total_return_pct": -5.75,
-    "equal_weight_total_return_pct": -8.73,
-    "spcx_total_return_pct": -4.49,
-    "portfolio_final_index": 94.25,
-    "equal_weight_final_index": 91.27,
-    "spcx_final_index": 95.51,
+    "portfolio_total_return_pct": -5.22,
+    "equal_weight_total_return_pct": -7.9,
+    "spcx_total_return_pct": -3.71,
+    "portfolio_final_index": 94.78,
+    "equal_weight_final_index": 92.1,
+    "spcx_final_index": 96.29,
     "portfolio_max_drawdown_pct": -11.49,
     "equal_weight_max_drawdown_pct": -12.9,
     "spcx_max_drawdown_pct": -13.25
