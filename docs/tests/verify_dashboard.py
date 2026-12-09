@@ -252,10 +252,32 @@ def run_checks(page, exp, errors):
         check(f"{n_hist} rationale lines",
               page.locator("#history-list .hist-rationale").count() == n_hist, failures)
         newest = page.locator("#history-list li").first.inner_text()
-        check("newest rationale shows drift 1,262 bps", "Drift 1,262 bps" in newest, failures)
-        check("newest rationale shows AAPLc and AMZNc in",
-              "AAPLc and AMZNc in" in newest, failures)
-        check("newest rationale links tx 0x277931da", "0x277931da" in newest, failures)
+        # Newest-rationale expectations are derived from the live notes file,
+        # never hardcoded: the previous hardcoding of rebalance #11's values
+        # (drift 1,262 bps, tx 0x277931da) made every later run fail spuriously
+        # once #12 became newest, even though the dashboard was correct.
+        notes_list = exp["notes"].get("notes") if isinstance(exp["notes"], dict) else None
+        if notes_list:
+            note = notes_list[-1]
+            check(f"newest rationale shows drift {note['drift_bps']:,} bps",
+                  f"Drift {note['drift_bps']:,} bps" in newest, failures)
+            check(f"newest rationale shows top score {note['top_scorer']} {note['top_score']}",
+                  f"Top score: {note['top_scorer']} {note['top_score']}" in newest, failures)
+            ins = " and ".join(note.get("holdings_in") or [])
+            outs = " and ".join(note.get("holdings_out") or [])
+            if ins and outs:
+                check(f"newest rationale shows {ins} in, {outs} out",
+                      f"{ins} in, {outs} out" in newest, failures)
+            elif ins:
+                check(f"newest rationale shows {ins} in",
+                      f"{ins} in" in newest, failures)
+            elif outs:
+                check(f"newest rationale shows {outs} out",
+                      f"{outs} out" in newest, failures)
+            check("newest rationale links newest tx",
+                  note["tx_hash"][:10] in newest, failures)
+        else:
+            check("newest rationale note exists", False, failures)
 
     # Demo video link in the hero points at the submitted X post.
     demo_href = page.locator(".hero-demo a").get_attribute("href")
