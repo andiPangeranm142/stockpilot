@@ -73,6 +73,7 @@ def main():
         "0x1b5eb73f75ac4bb52d81972d67257404f7c9259a1599eddec134f6cac7f7b789",
         "0xb3a3f60dc23ac8fc6cd569015ca698665c07f8aeead019ca8a0d21d5b1b0b0f8",
         "0x277931dafbb96c4506d25c7148c8d1a6635764a47f5612e81c8c23b2ae574dbd",
+        "0x4da1f0803b4d92af4909b24616733088b44ecb1a951aba7b776d60f008f0960b",
     ]
     assert len(TX) == len(notes), "TX table must cover every rebalance"
     for note, tx in zip(notes, TX):

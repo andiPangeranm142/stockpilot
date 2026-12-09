@@ -2,7 +2,7 @@
 """Build docs/data/performance.json from real data only.
 
 Sources:
-- Weights: the 11 on-chain StockPilotLedger records (Base Sepolia,
+- Weights: the 12 on-chain StockPilotLedger records (Base Sepolia,
   0x13612a2571C091625db489458298a31c507F54a1), decoded from
   recordRebalance calldata. Each weight set sums to exactly 10,000 bps.
   The table below was cross-checked against the decoded calldata.
@@ -56,6 +56,8 @@ REB = [
                     "GOOGLc": 1228, "NVDAc": 1104, "SNDKc": 1078, "METAc": 1060}),
     ("2026-12-05", {"ANTc": 1728, "TSLAc": 1410, "GOOGLc": 1253, "SPCXc": 1217,
                     "METAc": 1129, "AAPLc": 1107, "NVDAc": 1099, "AMZNc": 1057}),
+    ("2026-12-09", {"ANTc": 1723, "METAc": 1367, "SPCXc": 1321, "GOOGLc": 1252,
+                    "AAPLc": 1161, "AMZNc": 1139, "NVDAc": 1099, "MSTRc": 938}),
 ]
 
 

@@ -187,6 +187,22 @@
         "INTCc",
         "SNDKc"
       ]
+    },
+    {
+      "id": 11,
+      "date": "2026-12-09",
+      "tx_hash": "0x4da1f0803b4d92af4909b24616733088b44ecb1a951aba7b776d60f008f0960b",
+      "drift_bps": 1410,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 79.04,
+      "holdings_in": [
+        "MSTRc"
+      ],
+      "holdings_out": [
+        "TSLAc"
+      ]
     }
   ]
 }
