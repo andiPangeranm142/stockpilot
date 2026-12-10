@@ -34,7 +34,7 @@ flowchart LR
 **Data integrity rules the agent follows:**
 
 - Only real data is used: the Tokenized Stocks API (read-only, no key) with
-  an on-chain Chainlink fallback. The API lists 478 tokens (6 Dec 2026
+  an on-chain Chainlink fallback. The API lists 488 tokens (10 Dec 2026
   run), but only the 13 with a fresh Chainlink NAV enter the universe;
   the rest are excluded with a recorded reason. **No price is ever
   invented**: if both sources fail, the agent stops with an error.
@@ -77,7 +77,7 @@ Full detail, formulas, and edge cases: [agent/README.md](agent/README.md).
 ## Performance vs benchmark
 
 Simulated paper portfolio, indexed to 100 on 14 Nov 2026 (the first
-on-chain rebalance), 23 days through 6 Dec 2026, 11 rebalances. Computed
+on-chain rebalance), 27 days through 10 Dec 2026, 13 rebalances. Computed
 by [`scripts/compute_performance.py`](scripts/compute_performance.py)
 from the on-chain weight sets and the first Chainlink NAV recorded each
 day; the series lives in [`docs/data/performance.json`](docs/data/performance.json)
@@ -85,13 +85,14 @@ and is charted on the dashboard.
 
 | Series | Final index | Total return | Max drawdown |
 | --- | --- | --- | --- |
-| StockPilot portfolio | 94.25 | -5.75% | -11.49% |
-| Equal-weight (token universe) | 91.27 | -8.73% | -12.90% |
-| SPCXc buy-and-hold | 95.51 | -4.49% | -13.25% |
+| StockPilot portfolio | 94.05 | -5.95% | -11.49% |
+| Equal-weight (token universe) | 92.24 | -7.76% | -12.90% |
+| SPCXc buy-and-hold | 101.00 | +1.00% | -13.25% |
 
-Honest read: the market fell over the window, so all three series are
-down. StockPilot beat the equal-weight basket by 2.98 points and had the
-smallest drawdown, but trailed SPCXc buy-and-hold by 1.26 points.
+Honest read: SPCXc buy-and-hold is the only series in positive territory
+(+1.00%); StockPilot (-5.95%) and the equal-weight basket (-7.76%) are
+down. StockPilot beat the equal-weight basket by 1.81 points and had the
+smallest drawdown, but trailed SPCXc buy-and-hold by 6.95 points.
 Method: units are held between rebalances and re-set to the new on-chain
 target weights on each rebalance date; equal-weight holds 1/N of every
 token with a NAV that day, rebalanced daily; SPCXc is buy-and-hold. No

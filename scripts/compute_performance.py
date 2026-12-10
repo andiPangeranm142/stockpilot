@@ -2,7 +2,7 @@
 """Build docs/data/performance.json from real data only.
 
 Sources:
-- Weights: the 12 on-chain StockPilotLedger records (Base Sepolia,
+- Weights: the 13 on-chain StockPilotLedger records (Base Sepolia,
   0x13612a2571C091625db489458298a31c507F54a1), decoded from
   recordRebalance calldata. Each weight set sums to exactly 10,000 bps.
   The table below was cross-checked against the decoded calldata.
