@@ -350,6 +350,24 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 decision["tx_hash"] = tx_hash
                 decision["tx_status"] = "confirmed"
+                # Refresh the on-chain snapshot so the published decision
+                # file's "onchain" block is the record just written, not
+                # the pre-run record read in step 5. Best-effort: a failed
+                # re-read must not undo a confirmed rebalance.
+                try:
+                    refreshed = read_latest(w3, contract_address)
+                    if refreshed is not None:
+                        decision["onchain"] = refreshed
+                        log.info(
+                            "on-chain record refreshed after rebalance: #%d",
+                            refreshed["id"],
+                        )
+                except Exception as exc:  # noqa: BLE001 - best-effort refresh
+                    log.warning(
+                        "on-chain re-read after rebalance failed (%s); "
+                        "keeping pre-run record",
+                        exc,
+                    )
             except Exception as exc:  # noqa: BLE001 - record the failure
                 decision["tx_status"] = f"submission failed: {exc}"
                 log.error("submission failed: %s", exc)

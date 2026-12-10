@@ -2040,20 +2040,20 @@
   "needs_rebalance": true,
   "onchain": {
     "agent": "0xde897528DEC3E6de4CF52616F7b88c72FA8403eC",
-    "id": 11,
-    "nav_snapshot_hash": "0x4edd418e974850f75504a3e60ba57ab7f8d4c5f3a76174ccdec72c9a0237c048",
-    "rationale_hash": "0x5b20bf74b1c8437b5ee95728c775a693844ea73fd6a9b81dbceaac23b1f6ae7f",
-    "tickers_csv": "ANTc,METAc,SPCXc,GOOGLc,AAPLc,AMZNc,NVDAc,MSTRc",
-    "timestamp": 1796779501,
+    "id": 12,
+    "nav_snapshot_hash": "0x50ac731923863f998eb0ea0dab496c7f3f9a2cf4f7143e884224510c6a494848",
+    "rationale_hash": "0x12a3468832d22c6cd0c8ac8de06a18162219a9eb611f1d38b080d68829147ee9",
+    "tickers_csv": "ANTc,SPCXc,METAc,GOOGLc,AAPLc,AMZNc,NVDAc,INTCc",
+    "timestamp": 1796865895,
     "weights_bps": [
-      1723,
-      1367,
-      1321,
-      1252,
-      1161,
-      1139,
-      1099,
-      938
+      1719,
+      1436,
+      1320,
+      1230,
+      1128,
+      1103,
+      1098,
+      966
     ]
   },
   "rationale": "StockPilot rebalance decision \u2014 2026-12-10 01:24 UTC. Universe: 13 tokenized stocks with a fresh Chainlink NAV out of 488 listed tokens (475 excluded: no NAV or stale NAV \u2014 never priced from invented data). Top research scores (0-100; momentum 40%, dividend multiplier 20%, adoption 20%, freshness 20%): ANTc 79.0, SPCXc 66.1, METAc 60.8. Target portfolio (8 holdings, 30% cap, 5% min): ANTc 17.2%, SPCXc 14.4%, METAc 13.2%, GOOGLc 12.3%, AAPLc 11.3%, AMZNc 11.0%, NVDAc 11.0%, INTCc 9.7%. Drift vs on-chain target: 966 bps (threshold 500 bps). Action: REBALANCE. Reasons: drift 966 bps exceeds 500 bps threshold; universe changed vs on-chain target. Paper-portfolio simulation for the StockPilot hackathon project. Not investment advice. No real assets are bought or sold; NAV values are Chainlink reference values, not live bid/ask prices.",
