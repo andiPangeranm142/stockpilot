@@ -203,6 +203,22 @@
       "holdings_out": [
         "TSLAc"
       ]
+    },
+    {
+      "id": 12,
+      "date": "2026-12-10",
+      "tx_hash": "0x4a9ea0bf5627b2f8ffb154c08fb7ea047ecf3094d8612dd4d3a4acf1e39fc67a",
+      "drift_bps": 966,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 78.97,
+      "holdings_in": [
+        "INTCc"
+      ],
+      "holdings_out": [
+        "MSTRc"
+      ]
     }
   ]
 }
