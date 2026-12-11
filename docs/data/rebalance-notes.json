@@ -219,6 +219,22 @@
       "holdings_out": [
         "MSTRc"
       ]
+    },
+    {
+      "id": 13,
+      "date": "2026-12-11",
+      "tx_hash": "0x55d9d0cad0c7469ac9088dabbe7cbf167bf81ad6677826b025059a901f4d7f5a",
+      "drift_bps": 982,
+      "universe_changed": true,
+      "first_run": false,
+      "top_scorer": "ANTc",
+      "top_score": 79.02,
+      "holdings_in": [
+        "MSTRc"
+      ],
+      "holdings_out": [
+        "INTCc"
+      ]
     }
   ]
 }

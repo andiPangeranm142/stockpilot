@@ -60,6 +60,8 @@ REB = [
                     "AAPLc": 1161, "AMZNc": 1139, "NVDAc": 1099, "MSTRc": 938}),
     ("2026-12-10", {"ANTc": 1719, "SPCXc": 1436, "METAc": 1320, "GOOGLc": 1230,
                     "AAPLc": 1128, "AMZNc": 1103, "NVDAc": 1098, "INTCc": 966}),
+    ("2026-12-11", {"ANTc": 1818, "SPCXc": 1470, "METAc": 1328, "NVDAc": 1160,
+                    "GOOGLc": 1101, "AAPLc": 1084, "AMZNc": 1057, "MSTRc": 982}),
 ]
 
 
