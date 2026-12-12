@@ -1949,119 +1949,119 @@
       {
         "contract_address": "0xb20000000000000000000016e38FD364d271Ba28",
         "multiplier": "1",
-        "nav_price": "113.91213249",
-        "nav_updated_at": "2026-12-11T01:07:39+00:00",
+        "nav_price": "121.36038657",
+        "nav_updated_at": "2026-12-11T21:00:51+00:00",
         "source": "api",
         "symbol": "ANTc",
-        "total_supply": "14229.27002324"
+        "total_supply": "13251.69222643"
       },
       {
         "contract_address": "0xB20000000000000000000019f6E7C675b73C2e4D",
         "multiplier": "1",
-        "nav_price": "45.59999999",
-        "nav_updated_at": "2026-12-11T00:51:10+00:00",
+        "nav_price": "44.83",
+        "nav_updated_at": "2026-12-12T00:06:15+00:00",
         "source": "api",
         "symbol": "CRCLc",
-        "total_supply": "4685.61597166"
+        "total_supply": "4890.95153016"
       },
       {
         "contract_address": "0xb2000000000000000000001e800a7f5189430cD0",
         "multiplier": "1",
-        "nav_price": "345.547",
-        "nav_updated_at": "2026-12-10T23:56:37+00:00",
+        "nav_price": "350.40999999",
+        "nav_updated_at": "2026-12-11T23:14:56+00:00",
         "source": "api",
         "symbol": "TSLAc",
-        "total_supply": "6555.27219819"
+        "total_supply": "6637.25845112"
       },
       {
         "contract_address": "0xb2000000000000000000002D0BA3164cc74f58B7",
         "multiplier": "1.0003771186767842",
-        "nav_price": "269.60763574",
-        "nav_updated_at": "2026-12-11T00:03:34+00:00",
+        "nav_price": "269.58662782",
+        "nav_updated_at": "2026-12-11T21:03:22+00:00",
         "source": "api",
         "symbol": "GOOGLc",
-        "total_supply": "40670.01184529"
+        "total_supply": "42357.3755086"
       },
       {
         "contract_address": "0xb200000000000000000000397293Cb8cda9a10c5",
         "multiplier": "8",
-        "nav_price": "672.3689664",
-        "nav_updated_at": "2026-12-11T01:10:14+00:00",
+        "nav_price": "689.83999992",
+        "nav_updated_at": "2026-12-12T00:55:32+00:00",
         "source": "api",
         "symbol": "SNDKc",
-        "total_supply": "2872.41353669"
+        "total_supply": "2909.16353669"
       },
       {
         "contract_address": "0xb2000000000000000000004884b426556b92883d",
         "multiplier": "1",
-        "nav_price": "64.22999999",
-        "nav_updated_at": "2026-12-11T00:57:51+00:00",
+        "nav_price": "61.515",
+        "nav_updated_at": "2026-12-12T00:06:10+00:00",
         "source": "api",
         "symbol": "MSTRc",
-        "total_supply": "28398.97804302"
+        "total_supply": "30395.97804302"
       },
       {
         "contract_address": "0xB2000000000000000000004AFF16039bA04bdFBc",
         "multiplier": "1",
-        "nav_price": "52.87",
-        "nav_updated_at": "2026-12-11T00:29:29+00:00",
+        "nav_price": "54.61499999",
+        "nav_updated_at": "2026-12-11T20:39:28+00:00",
         "source": "api",
         "symbol": "INTCc",
-        "total_supply": "3000.00052782"
+        "total_supply": "2873.47608706"
       },
       {
         "contract_address": "0xb20000000000000000000078ee7ce2fE4908108C",
         "multiplier": "1.0005379395763694",
-        "nav_price": "124.89615045",
-        "nav_updated_at": "2026-12-11T00:19:58+00:00",
+        "nav_price": "127.97880785",
+        "nav_updated_at": "2026-12-11T21:10:28+00:00",
         "source": "api",
         "symbol": "NVDAc",
-        "total_supply": "106927.58006917"
+        "total_supply": "107894.06016155"
       },
       {
         "contract_address": "0xb2000000000000000000007b9fcbd005511aCBd5",
         "multiplier": "1",
-        "nav_price": "136.675",
-        "nav_updated_at": "2026-12-11T00:40:14+00:00",
+        "nav_price": "144.338",
+        "nav_updated_at": "2026-12-12T00:57:54+00:00",
         "source": "api",
         "symbol": "SPCXc",
-        "total_supply": "34367.46781028"
+        "total_supply": "34538.49207039"
       },
       {
         "contract_address": "0xb2000000000000000000008bC8786B856E61707C",
         "multiplier": "1.0003137922895982",
-        "nav_price": "640.54093374",
-        "nav_updated_at": "2026-12-10T23:59:02+00:00",
+        "nav_price": "688.18587968",
+        "nav_updated_at": "2026-12-11T21:30:47+00:00",
         "source": "api",
         "symbol": "METAc",
-        "total_supply": "9689.30291613"
+        "total_supply": "9375.40141608"
       },
       {
         "contract_address": "0xB200000000000000000000Ab99cFa739E253872B",
         "multiplier": "1.001392837859284",
-        "nav_price": "439.51717468",
-        "nav_updated_at": "2026-12-11T00:21:49+00:00",
+        "nav_price": "441.79749638",
+        "nav_updated_at": "2026-12-12T00:59:27+00:00",
         "source": "api",
         "symbol": "MSFTc",
-        "total_supply": "2715.09219961"
+        "total_supply": "2818.23139925"
       },
       {
         "contract_address": "0xb200000000000000000000C2e324d24d7eEcd1fb",
         "multiplier": "1.0005003893019802",
-        "nav_price": "341.47328411",
-        "nav_updated_at": "2026-12-10T20:58:59+00:00",
+        "nav_price": "339.64321883",
+        "nav_updated_at": "2026-12-11T20:11:08+00:00",
         "source": "api",
         "symbol": "AAPLc",
-        "total_supply": "6421.96153866"
+        "total_supply": "7311.5164146"
       },
       {
         "contract_address": "0xb200000000000000000000d9192b6B456483C2E8",
         "multiplier": "1",
-        "nav_price": "249.435",
-        "nav_updated_at": "2026-12-10T23:33:37+00:00",
+        "nav_price": "253.01999999",
+        "nav_updated_at": "2026-12-11T17:26:14+00:00",
         "source": "api",
         "symbol": "AMZNc",
-        "total_supply": "12071.50295316"
+        "total_supply": "11758.50295316"
       }
     ],
     "sources": {
@@ -2071,13 +2071,13 @@
     "tokens_seen": 498,
     "universe_size": 13
   },
-  "days_since_last_rebalance": 0.9998736991540149,
+  "days_since_last_rebalance": 0.9998367504389197,
   "disclaimer": "Paper-portfolio simulation for the StockPilot hackathon project. Not investment advice. No real assets are bought or sold; NAV values are Chainlink reference values, not live bid/ask prices.",
-  "drift_bps": 982,
+  "drift_bps": 236,
   "dry_run": false,
   "first_run": false,
-  "nav_snapshot_hash": "0xb3dbf60c9472773ef1b59bf8b1c7e15d5376fcc256c729d148d804cbc249a1b6",
-  "needs_rebalance": true,
+  "nav_snapshot_hash": "0x1dde51acdd4eaef025a1912fb2c600447494591c89d5c32266035831ee54f76c",
+  "needs_rebalance": false,
   "onchain": {
     "agent": "0xde897528DEC3E6de4CF52616F7b88c72FA8403eC",
     "id": 13,
@@ -2096,110 +2096,107 @@
       982
     ]
   },
-  "rationale": "StockPilot rebalance decision \u2014 2026-12-11 01:24 UTC. Universe: 13 tokenized stocks with a fresh Chainlink NAV out of 498 listed tokens (485 excluded: no NAV or stale NAV \u2014 never priced from invented data). Top research scores (0-100; momentum 40%, dividend multiplier 20%, adoption 20%, freshness 20%): ANTc 79.0, SPCXc 64.0, METAc 57.9. Target portfolio (8 holdings, 30% cap, 5% min): ANTc 18.2%, SPCXc 14.7%, METAc 13.3%, NVDAc 11.6%, GOOGLc 11.0%, AAPLc 10.8%, AMZNc 10.6%, MSTRc 9.8%. Drift vs on-chain target: 982 bps (threshold 500 bps). Action: REBALANCE. Reasons: drift 982 bps exceeds 500 bps threshold; universe changed vs on-chain target. Paper-portfolio simulation for the StockPilot hackathon project. Not investment advice. No real assets are bought or sold; NAV values are Chainlink reference values, not live bid/ask prices.",
-  "rationale_hash": "0x6b7c0deb93a4bfdb3bb6c0d3e0ca2e2679d87d740c56abc5787a23c3852f4dff",
-  "rebalance_reasons": [
-    "drift 982 bps exceeds 500 bps threshold",
-    "universe changed vs on-chain target"
-  ],
+  "rationale": "StockPilot rebalance decision \u2014 2026-12-12 01:24 UTC. Universe: 13 tokenized stocks with a fresh Chainlink NAV out of 498 listed tokens (485 excluded: no NAV or stale NAV \u2014 never priced from invented data). Top research scores (0-100; momentum 40%, dividend multiplier 20%, adoption 20%, freshness 20%): ANTc 78.5, SPCXc 75.2, METAc 72.5. Target portfolio (8 holdings, 30% cap, 5% min): ANTc 17.0%, SPCXc 16.2%, METAc 15.6%, NVDAc 10.9%, AMZNc 10.5%, GOOGLc 10.4%, AAPLc 10.1%, MSTRc 9.3%. Drift vs on-chain target: 236 bps (threshold 500 bps). Action: HOLD. No rebalance trigger fired. Paper-portfolio simulation for the StockPilot hackathon project. Not investment advice. No real assets are bought or sold; NAV values are Chainlink reference values, not live bid/ask prices.",
+  "rationale_hash": "0xf4b812aa6e12a0f331b6367828c31af5274657834583d5d01b458793c858f88d",
+  "rebalance_reasons": [],
   "scores": {
     "AAPLc": {
-      "adoption": 23.44,
+      "adoption": 26.15,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 30.16,
+      "momentum": 27.58,
       "multiplier": 52.5,
       "notes": [
-        "NAV -3.97% vs earliest snapshot (2026-11-13)",
+        "NAV -4.48% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0005003893019802 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 4.4h ago"
+        "NAV updated 5.2h ago"
       ],
-      "total": 47.25
+      "total": 46.76
     },
     "AMZNc": {
-      "adoption": 40.62,
+      "adoption": 39.19,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 19.84,
+      "momentum": 26.59,
       "multiplier": 50.0,
       "notes": [
-        "NAV -6.03% vs earliest snapshot (2026-11-13)",
+        "NAV -4.68% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.9h ago"
+        "NAV updated 8.0h ago"
       ],
-      "total": 46.06
+      "total": 48.47
     },
     "ANTc": {
-      "adoption": 45.09,
+      "adoption": 42.47,
       "excluded_reason": null,
       "freshness": 100.0,
       "momentum": 100.0,
       "multiplier": 50.0,
       "notes": [
-        "NAV +21.96% vs earliest snapshot (2026-11-20)",
+        "NAV +29.93% vs earliest snapshot (2026-11-20)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.3h ago"
+        "NAV updated 4.4h ago"
       ],
-      "total": 79.02
+      "total": 78.49
     },
     "CRCLc": {
-      "adoption": 14.85,
+      "adoption": 15.12,
       "excluded_reason": null,
       "freshness": 100.0,
       "momentum": 0.0,
       "multiplier": 50.0,
       "notes": [
-        "NAV -25.92% vs earliest snapshot (2026-11-13)",
+        "NAV -27.17% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.6h ago"
+        "NAV updated 1.3h ago"
       ],
-      "total": 32.97
+      "total": 33.02
     },
     "GOOGLc": {
-      "adoption": 73.68,
+      "adoption": 74.35,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 7.13,
+      "momentum": 7.1,
       "multiplier": 51.89,
       "notes": [
-        "NAV -8.57% vs earliest snapshot (2026-11-13)",
+        "NAV -8.58% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0003771186767842 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.4h ago"
+        "NAV updated 4.4h ago"
       ],
-      "total": 47.97
+      "total": 48.09
     },
     "INTCc": {
-      "adoption": 2.72,
+      "adoption": 0.53,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 0.0,
+      "momentum": 14.69,
       "multiplier": 50.0,
       "notes": [
-        "NAV -10.03% vs earliest snapshot (2026-11-13)",
+        "NAV -7.06% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.9h ago"
+        "NAV updated 4.8h ago"
       ],
-      "total": 30.54
+      "total": 35.98
     },
     "METAc": {
-      "adoption": 34.63,
+      "adoption": 32.98,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 51.57,
+      "momentum": 88.87,
       "multiplier": 51.57,
       "notes": [
-        "NAV +0.31% vs earliest snapshot (2026-11-13)",
+        "NAV +7.77% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0003137922895982 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.4h ago"
+        "NAV updated 3.9h ago"
       ],
-      "total": 57.87
+      "total": 72.46
     },
     "MSFTc": {
       "adoption": 0.0,
@@ -2208,26 +2205,26 @@
       "momentum": 0.0,
       "multiplier": 56.96,
       "notes": [
-        "NAV -15.87% vs earliest snapshot (2026-11-13)",
+        "NAV -15.43% vs earliest snapshot (2026-11-13)",
         "multiplier 1.001392837859284 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.0h ago"
+        "NAV updated 0.4h ago"
       ],
       "total": 31.39
     },
     "MSTRc": {
-      "adoption": 63.91,
+      "adoption": 65.24,
       "excluded_reason": null,
       "freshness": 100.0,
       "momentum": 0.0,
       "multiplier": 50.0,
       "notes": [
-        "NAV -41.37% vs earliest snapshot (2026-11-13)",
+        "NAV -43.85% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.4h ago"
+        "NAV updated 1.3h ago"
       ],
-      "total": 42.78
+      "total": 43.05
     },
     "NVDAc": {
       "adoption": 100.0,
@@ -2236,79 +2233,79 @@
       "momentum": 0.0,
       "multiplier": 52.69,
       "notes": [
-        "NAV -22.31% vs earliest snapshot (2026-11-13)",
+        "NAV -20.39% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0005379395763694 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.1h ago"
+        "NAV updated 4.2h ago"
       ],
       "total": 50.54
     },
     "SNDKc": {
-      "adoption": 1.53,
+      "adoption": 0.87,
       "excluded_reason": null,
       "freshness": 100.0,
       "momentum": 0.0,
       "multiplier": 100.0,
       "notes": [
-        "NAV -22.43% vs earliest snapshot (2026-11-13)",
+        "NAV -20.42% vs earliest snapshot (2026-11-13)",
         "multiplier 8 (>1.0 = reinvested distributions)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.2h ago"
+        "NAV updated 0.5h ago"
       ],
-      "total": 40.31
+      "total": 40.17
     },
     "SPCXc": {
-      "adoption": 69.1,
+      "adoption": 68.75,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 50.49,
+      "momentum": 78.56,
       "multiplier": 50.0,
       "notes": [
-        "NAV +0.10% vs earliest snapshot (2026-11-13)",
+        "NAV +5.71% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 0.7h ago"
+        "NAV updated 0.4h ago"
       ],
-      "total": 64.02
+      "total": 75.17
     },
     "TSLAc": {
-      "adoption": 24.0,
+      "adoption": 23.5,
       "excluded_reason": null,
       "freshness": 100.0,
-      "momentum": 0.0,
+      "momentum": 1.8,
       "multiplier": 50.0,
       "notes": [
-        "NAV -10.89% vs earliest snapshot (2026-11-13)",
+        "NAV -9.64% vs earliest snapshot (2026-11-13)",
         "multiplier 1.0 (no accrual yet)",
         "log10(total_supply) rank in universe",
-        "NAV updated 1.5h ago"
+        "NAV updated 2.2h ago"
       ],
-      "total": 34.8
+      "total": 35.42
     }
   },
   "target_weights_bps": {
-    "AAPLc": 1084,
-    "AMZNc": 1057,
-    "ANTc": 1818,
-    "GOOGLc": 1101,
-    "METAc": 1328,
-    "MSTRc": 982,
-    "NVDAc": 1160,
-    "SPCXc": 1470
+    "AAPLc": 1009,
+    "AMZNc": 1046,
+    "ANTc": 1700,
+    "GOOGLc": 1038,
+    "METAc": 1564,
+    "MSTRc": 929,
+    "NVDAc": 1091,
+    "SPCXc": 1623
   },
-  "tickers_csv": "ANTc,SPCXc,METAc,NVDAc,GOOGLc,AAPLc,AMZNc,MSTRc",
-  "timestamp": "2026-12-11T01:24:44.087607+00:00",
-  "tx_hash": "0x55d9d0cad0c7469ac9088dabbe7cbf167bf81ad6677826b025059a901f4d7f5a",
-  "tx_status": "confirmed",
-  "universe_changed": true,
+  "tickers_csv": "ANTc,SPCXc,METAc,NVDAc,AMZNc,GOOGLc,AAPLc,MSTRc",
+  "timestamp": "2026-12-12T01:24:40.895238+00:00",
+  "tx_hash": null,
+  "tx_status": "not needed",
+  "universe_changed": false,
   "weights_bps": [
-    1818,
-    1470,
-    1328,
-    1160,
-    1101,
-    1084,
-    1057,
-    982
+    1700,
+    1623,
+    1564,
+    1091,
+    1046,
+    1038,
+    1009,
+    929
   ]
 }
